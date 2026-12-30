@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Training Programs | Train Denver Connect{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <h1 class="text-center mb-4">Our Training Programs</h1>
+
+    <p class="text-center">
+        Explore our Training Programs.
+    </p>
+
+    <div class="row mt-4">
+
+        {% for program in programs %}
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card h-100 p-3">
+
+                <h4>{{ program.name }}</h4>
+
+                <p>{{ program.description }}</p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ program.duration }}
+                </p>
+
+                <p>
+                    <strong>Level:</strong>
+                    {{ program.level }}
+                </p>
+
+                <a href="{% url 'contact' %}"
+                   class="btn btn-success mt-auto">
+                    Enquire Now
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <p>No active training programs are currently available.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Train Denver Connect{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+    <h1 class="text-center mb-4">Contact Us</h1>
+
+    <p class="text-center">
+        Have questions about our fitness programs?
+        Get in touch with us.
+    </p>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-md-7">
+
+            <div class="card p-4">
+                <h4>Contact Information</h4>
+
+                <p><strong>Platform:</strong> Train Denver Connect</p>
+                <p><strong>Email:</strong> TrainDenverConnect@gmail.com</p>
+                <p><strong>Phone:</strong> 9999595999</p>
+                <p><strong>Location:</strong> Jamnagar </p>
+
+                <a href="{% url 'programs' %}" class="btn btn-success">
+                    Explore Training Programs
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
