@@ -1,9 +1,7 @@
-from django.urls import path
-from django.http import HttpResponse
 
-def sessions_home(request):
-    return HttpResponse("Training Sessions App is Working!")
+from django.urls import path
+from . import views
 
 urlpatterns = [
-    path('', sessions_home, name='sessions_home'),
+    path('', views.sessions_home, name='sessions_home'),
 ]

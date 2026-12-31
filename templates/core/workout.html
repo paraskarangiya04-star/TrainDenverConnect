@@ -1,46 +1,63 @@
-
 {% extends 'base.html' %}
 
-{% block title %}Workout Information | Train Denver Connect{% endblock %}
+{% block title %}Workouts | Train Denver Connect{% endblock %}
 
 {% block content %}
 
-<section class="container py-5">
-    <h1 class="text-center mb-4">Workout Information</h1>
+<div class="container py-5">
 
-    <div class="row mt-4">
+    <h2 class="text-center mb-4">Our Workouts</h2>
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3 h-100">
-                <h4>Cardio Workouts</h4>
-                <p>
-                    Activities such as running, cycling and walking
-                    to improve cardiovascular fitness.
-                </p>
+    <div class="row">
+
+        {% for workout in workouts %}
+
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-body">
+
+                    <h4 class="card-title">{{ workout.name }}</h4>
+
+                    <p>
+                        <strong>Program:</strong>
+                        {{ workout.program.name }}
+                    </p>
+
+                    <p>{{ workout.description }}</p>
+
+                    <p>
+                        <strong>Instructions:</strong>
+                        {{ workout.instructions }}
+                    </p>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ workout.duration }} minutes
+                    </p>
+
+                    <p>
+                        <strong>Level:</strong>
+                        {{ workout.level }}
+                    </p>
+
+                </div>
+
             </div>
+
         </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3 h-100">
-                <h4>Strength Workouts</h4>
-                <p>
-                    Exercises that help improve muscle strength
-                    and endurance.
-                </p>
-            </div>
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <p>No active workouts available.</p>
         </div>
 
-        <div class="col-md-4 mb-3">
-            <div class="card p-3 h-100">
-                <h4>Flexibility Workouts</h4>
-                <p>
-                    Stretching activities to improve movement
-                    and flexibility.
-                </p>
-            </div>
-        </div>
+        {% endfor %}
 
     </div>
-</section>
+
+</div>
 
 {% endblock %}

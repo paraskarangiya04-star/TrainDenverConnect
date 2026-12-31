@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Training Programs | Train Denver Connect{% endblock %}
@@ -8,36 +9,43 @@
 
     <h1 class="text-center mb-4">Our Training Programs</h1>
 
-    <p class="text-center">
-        Explore our Training Programs.
+    <p class="text-center mb-5">
+        Explore our fitness programs and choose the right training for your goals.
     </p>
 
-    <div class="row mt-4">
+    <div class="row g-4">
 
         {% for program in programs %}
 
-        <div class="col-md-4 mb-3">
+        <div class="col-md-6 col-lg-4">
 
-            <div class="card h-100 p-3">
+            <div class="card shadow h-100">
 
-                <h4>{{ program.name }}</h4>
+                <div class="card-body">
 
-                <p>{{ program.description }}</p>
+                    <h4 class="card-title">{{ program.name }}</h4>
 
-                <p>
-                    <strong>Duration:</strong>
-                    {{ program.duration }}
-                </p>
+                    <p>{{ program.description }}</p>
 
-                <p>
-                    <strong>Level:</strong>
-                    {{ program.level }}
-                </p>
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ program.duration }} Weeks
+                    </p>
 
-                <a href="{% url 'contact' %}"
-                   class="btn btn-success mt-auto">
-                    Enquire Now
-                </a>
+                    <p>
+                        <strong>Level:</strong>
+                        {{ program.level }}
+                    </p>
+
+                    <a href="{% url 'contact' %}" class="btn btn-success">
+                        Enquire Now
+                    </a>
+
+                    <a href="{% url 'sessions_home' %}" class="btn btn-primary mt-2">
+                        Reserve a Session
+                    </a>
+
+                </div>
 
             </div>
 
@@ -46,7 +54,7 @@
         {% empty %}
 
         <div class="col-12 text-center">
-            <p>No active training programs are currently available.</p>
+            <p>No active training programs available.</p>
         </div>
 
         {% endfor %}
